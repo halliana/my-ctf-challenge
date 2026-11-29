@@ -6,7 +6,7 @@
 **Solves:** 1  
 **Flag format:** `holic{...}`  
 **Description:** `No brainpower required`  
-**Provided file:** [`challenge-file-provide/challenge (5).txt`](challenge-file-provide/challenge%20%285%29.txt)
+**Provided file:** [`challenge-file-provide/challenge.txt`](challenge-file-provide/challenge.txt)
 
 ## 1. Challenge Description
 
@@ -26,7 +26,7 @@ holic{anti_diagonal_64x64}
 
 ## 3. Understanding the Input Format
 
-The original artifact is `challenge (5).txt`. Its structure is important:
+The original artifact is `challenge.txt`. Its structure is important:
 
 - Exactly **64 lines** (rows).
 - Exactly **64 characters** in each line (columns).
@@ -39,7 +39,7 @@ Check the shape without external dependencies:
 
 ```python
 from pathlib import Path
-rows = Path('challenge-file-provide/challenge (5).txt').read_text().splitlines()
+rows = Path('challenge-file-provide/challenge.txt').read_text().splitlines()
 print(len(rows), set(map(len, rows)))
 # 64 {64}
 ```
@@ -62,11 +62,7 @@ Using zero-based indexing, the first element is in row 0, column 63 (the rightmo
 | ... | ... | ... | ... |
 | 63 | 63 | 0 | `rows[63][0]` |
 
-The general index formula is:
-
-```math
-\operatorname{diag}[i] = \operatorname{rows}[i][63 - i], \qquad 0 \le i < 64
-```
+The index rule is `diag[i] = rows[i][63 - i]` for `0 <= i < 64`.
 
 ## 5. Why the Diagonal Contains a Message
 
@@ -136,7 +132,7 @@ The script prints the 64 nibbles, the 32 decoded bytes, and the six bytes of non
 
 ## 8. Reproducibility and Validation
 
-The solution was checked against the supplied `challenge (5).txt` (not retyped data). The input has 64 equal-length rows, and reading `rows[i][63-i]` yields the 64-digit sequence quoted above. Decoding it yields the 26-byte flag followed by six unrelated bytes.
+The solution was checked against the supplied `challenge.txt` (not retyped data). The input has 64 equal-length rows, and reading `rows[i][63-i]` yields the 64-digit sequence quoted above. Decoding it yields the 26-byte flag followed by six unrelated bytes.
 
 The image is supporting **visual evidence** of the selected path; the reference solver reads the **original plain text** and does not attempt to reconstruct data by OCRing the screenshot. This avoids font, anti-aliasing, and highlighting artifacts.
 

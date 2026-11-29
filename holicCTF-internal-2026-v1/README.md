@@ -24,7 +24,7 @@ holicCTF-internal-2026-v1/
 │   ├── README.md
 │   ├── solve.py
 │   ├── challenge-file-provide/
-│   │   └── challenge (5).txt
+│   │   └── challenge.txt
 │   └── img/
 │       └── anti-diagonal-highlighted.png
 └── [forensics] marrow/

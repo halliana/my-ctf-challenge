@@ -2,6 +2,16 @@
 
 Challenge write-ups, solver scripts, and original files from CTFs and workshops.
 
+## Challenge totals
+
+| Category | Challenges |
+|---|---:|
+| crypto | 4 |
+| reverse | 1 |
+| misc | 1 |
+| forensics | 1 |
+| Total | 7 |
+
 ## Challenge index
 
 | # | Title | Event | Category | Stars | Solves | Description |

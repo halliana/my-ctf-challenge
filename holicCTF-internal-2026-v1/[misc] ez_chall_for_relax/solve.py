@@ -27,7 +27,7 @@ def recover(filename: Path) -> tuple[str, bytes, bytes]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("file", nargs="?", type=Path,
-                    default=Path(__file__).resolve().parent / "challenge-file-provide" / "challenge (5).txt")
+                    default=Path(__file__).resolve().parent / "challenge-file-provide" / "challenge.txt")
     ap.add_argument("--explain", action="store_true", help="Show raw diagonal data and trailing filler")
     args = ap.parse_args()
     diagonal, raw, flag = recover(args.file)
