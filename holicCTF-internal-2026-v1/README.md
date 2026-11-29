@@ -6,9 +6,9 @@ Write-ups, reference solvers, and original challenge files for three challenges.
 
 | # | Title | Category | Stars | Solves | Short description |
 |---:|---|---|:---:|---:|---|
-| 1 | [base67](./%5Brev%5D%20base67/README.md) | reverse | ★☆☆☆☆ | — | Reverse a custom base-67 encoding and recover its masked target from a stripped ELF. |
-| 2 | [ez_chall_for_relax](./%5Bmisc%5D%20ez_chall_for_relax/README.md) | misc | ★☆☆☆☆ | — | Extract and decode the anti-diagonal of a 64×64 hexadecimal grid. |
-| 3 | [marrow](./%5Bcrypto%5D%20marrow/README.md) | crypto / forensics | ★☆☆☆☆ | — | Recover an XOR-encrypted PNG from its known file signature and verify its checksums. |
+| 1 | [base67](./%5Brev%5D%20base67/README.md) | reverse | ★☆☆☆☆ | 4 | Reverse a custom base-67 encoding and recover its masked target from a stripped ELF. |
+| 2 | [ez_chall_for_relax](./%5Bmisc%5D%20ez_chall_for_relax/README.md) | misc | ★☆☆☆☆ | 1 | Extract and decode the anti-diagonal of a 64×64 hexadecimal grid. |
+| 3 | [marrow](./%5Bforensics%5D%20marrow/README.md) | forensics | ★☆☆☆☆ | 2 | Recover an XOR-encrypted PNG from its known file signature and verify its checksums. |
 
 ## Folder layout
 
@@ -27,7 +27,7 @@ holicCTF-internal-2026-v1/
 │   │   └── challenge (5).txt
 │   └── img/
 │       └── anti-diagonal-highlighted.png
-└── [crypto] marrow/
+└── [forensics] marrow/
     ├── README.md
     ├── solve.py
     ├── challenge-file-provide/
@@ -46,7 +46,7 @@ Run these commands from the repository root:
 python3 'holicCTF-internal-2026-v1/[rev] base67/solve.py'
 python3 'holicCTF-internal-2026-v1/[misc] ez_chall_for_relax/solve.py'
 python3 'holicCTF-internal-2026-v1/[misc] ez_chall_for_relax/solve.py' --explain
-python3 'holicCTF-internal-2026-v1/[crypto] marrow/solve.py'
+python3 'holicCTF-internal-2026-v1/[forensics] marrow/solve.py'
 ```
 
 The base67 solver's optional `--verify` mode runs the supplied ELF and requires Linux x86-64. The marrow solver's optional `--ocr` mode requires Tesseract.

@@ -3,6 +3,7 @@
 **Event:** holicCTF-internal-2026-v1  
 **Category:** Misc / Encoding / Visual Pattern  
 **Difficulty:** ★☆☆☆☆  
+**Solves:** 1  
 **Flag format:** `holic{...}`  
 **Description:** `No brainpower required`  
 **Provided file:** [`challenge-file-provide/challenge (5).txt`](challenge-file-provide/challenge%20%285%29.txt)
@@ -63,9 +64,9 @@ Using zero-based indexing, the first element is in row 0, column 63 (the rightmo
 
 The general index formula is:
 
-\[
-\operatorname{diag}[i]=\operatorname{rows}[i][63-i]\quad\text{for }0\le i<64.
-\]
+```math
+\operatorname{diag}[i] = \operatorname{rows}[i][63 - i], \qquad 0 \le i < 64
+```
 
 ## 5. Why the Diagonal Contains a Message
 

@@ -1,8 +1,9 @@
 # marrow
 
 **Event:** holicCTF-internal-2026-v1  
-**Category:** Crypto / Forensics  
+**Category:** Forensics  
 **Difficulty:** ★☆☆☆☆  
+**Solves:** 2  
 **Flag format:** `holic{...}`  
 **Provided file:** [`challenge-file-provide/marrow.hash`](challenge-file-provide/marrow.hash)
 
@@ -89,9 +90,9 @@ This is not dictionary cracking or a guessed phrase. The bytes are calculated di
 
 If the key repeats, each byte is decrypted with:
 
-\[
-P_i = C_i \oplus K_{i\bmod 8}.
-\]
+```math
+P_i = C_i \oplus K_{i \bmod 8}
+```
 
 The minimal Python implementation is:
 

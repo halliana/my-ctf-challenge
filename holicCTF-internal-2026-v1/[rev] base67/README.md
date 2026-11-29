@@ -3,6 +3,7 @@
 **Event:** holicCTF-internal-2026-v1  
 **Category:** Reverse Engineering / Encoding  
 **Difficulty:** ★☆☆☆☆  
+**Solves:** 4  
 **Flag format:** `holic{...}`  
 **Description:** `676767`  
 **Provided file:** [`challenge-file-provide/base67`](challenge-file-provide/base67)
@@ -80,17 +81,17 @@ for position in range(len(data)):
 
 The machine code avoids an expensive integer division instruction, using the constant `0x7A44C6B` (at approximately `0x140a`) to compute a quotient equivalent to division by 67. This is a compiler optimization, **not** an additional cipher, hash, or secret key.
 
-Mathematically, given bytes `b_0 ... b_{n-1}`, the routine interprets:
+Mathematically, given input bytes $b_0, \ldots, b_{n-1}$, the routine interprets:
 
-\[
-N=\sum_{i=0}^{n-1}b_i\,256^{n-1-i}.
-\]
+```math
+N = \sum_{i=0}^{n-1} b_i \cdot 256^{n-1-i}
+```
 
-It then writes the usual base-67 digits `d_0 ... d_{m-1}` of that same integer:
+It then writes the same integer as base-67 digits $d_0, \ldots, d_{m-1}$:
 
-\[
-N=\sum_{i=0}^{m-1}d_i\,67^{m-1-i},\quad 0\le d_i<67.
-\]
+```math
+N = \sum_{i=0}^{m-1} d_i \cdot 67^{m-1-i}, \qquad 0 \le d_i < 67
+```
 
 The decoder can therefore reconstruct the original integer without simulating the exact assembly's division loop.
 
